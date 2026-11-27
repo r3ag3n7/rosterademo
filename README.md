@@ -30,4 +30,6 @@ See [docs/decisions.md](docs/decisions.md) for implementation decisions and limi
 
 ## Supabase setup for shared accounts and collaboration
 
-The prepared database schema is in [supabase/schema.sql](supabase/schema.sql). Create a Supabase project, run the SQL once in its SQL Editor, then configure the browser client with the project URL and public `anon` key. Never put a `service_role` key in this repository or website. Until those client settings exist, the UI labels chats and reactions as local demo data.
+The prepared database schema is in [supabase/schema.sql](supabase/schema.sql), but it has not been run against a Supabase project. The app's Supabase client, authentication, and realtime sync are also not wired yet; adding project settings alone will not turn on synchronization.
+
+When a Supabase project is ready, the next implementation steps are to review and run the schema, connect the browser app using only the project's URL and public `anon` key, then verify the Row Level Security policies and cross-device chat/news flows. Never put a `service_role` key in this repository or website. Until that work is complete, profiles, chats, and reactions remain demo data in the current browser.
