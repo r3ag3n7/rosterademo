@@ -314,3 +314,58 @@ h2 { color: #213a4c; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Public event entry point and demo credentials */
+.demo-access-modal {
+  width: min(1000px, calc(100vw - 28px));
+  max-width: 1000px;
+  max-height: calc(100dvh - 28px);
+}
+.demo-access-modal .modal-inner { padding: clamp(16px, 3vw, 28px); }
+.demo-dialog-heading { align-items: flex-start; margin-bottom: 12px; }
+.demo-dialog-heading h2 { font-size: clamp(23px, 3vw, 30px); margin: 4px 0 6px; }
+.demo-dialog-heading p { color: var(--muted); margin: 0; max-width: 680px; }
+.demo-access-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, .72fr) minmax(0, 1.5fr);
+  gap: 16px;
+  align-items: stretch;
+}
+.demo-qr-panel { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.demo-qr-panel h2 { margin-bottom: 12px; }
+.demo-qr-panel img {
+  display: block; width: min(100%, 224px); height: auto; aspect-ratio: 1;
+  padding: 5px; border: 1px solid var(--line); border-radius: 14px; background: #fff;
+  image-rendering: pixelated;
+}
+.demo-qr-panel p { font-size: 14px; margin: 10px 0 6px; }
+.demo-qr-panel > small, .demo-account-row small { color: var(--muted); font-size: 12px; }
+.demo-url { font-size: 13px; overflow-wrap: anywhere; margin: 3px 0 8px; }
+.demo-qr-panel .btn { margin-top: 4px; }
+.demo-credentials h2 { margin: 0; }
+.demo-account-list { display: grid; }
+.demo-account-row {
+  display: grid; grid-template-columns: minmax(130px, 1.1fr) minmax(118px, .9fr) minmax(90px, .7fr);
+  align-items: center; gap: 10px; padding: 13px 0; border-top: 1px solid var(--line);
+}
+.demo-account-person strong, .demo-account-person small,
+.demo-account-row > div:not(.demo-account-person) small,
+.demo-account-row code { display: block; }
+.demo-account-person small { margin-top: 3px; }
+.demo-account-row code { color: var(--navy); font-size: 13px; font-weight: 750; overflow-wrap: anywhere; }
+.demo-public-note { margin-top: 10px; line-height: 1.45; }
+.demo-dialog-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
+.demo-access-login-button { width: 100%; margin-top: 8px; }
+.demo-access-page { margin-top: 18px; }
+
+@media (max-width: 700px) {
+  .demo-access-modal { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+  .demo-access-modal .modal-inner { padding: 14px; }
+  .demo-access-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .demo-qr-panel img { width: 176px; }
+  .demo-account-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7px 12px; }
+  .demo-account-person { grid-column: 1 / -1; }
+  .demo-account-row code { margin-top: 2px; }
+  .demo-dialog-actions .btn { width: 100%; min-height: 46px; }
+  .demo-dialog-heading { gap: 8px; }
+}

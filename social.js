@@ -36,13 +36,40 @@
       privateNote: 'Direct chats are visible to the people in the conversation.', profilePrivacy: 'Your age and goals are stored in your profile and are not shared with other people in the demo.'
     }
   };
+  const demoCopy = {
+    ru: {
+      demoAccess: 'Демо-доступ', demoAccessSubtitle: 'QR-код и тестовые аккаунты для участников встречи',
+      demoWelcome: 'Протестируйте Rostera', demoWelcomeBody: 'Сканируйте QR-код, чтобы открыть сайт на телефоне, затем войдите в один из тестовых аккаунтов.',
+      demoQrTitle: 'Откройте Rostera на телефоне', demoScanQr: 'Наведите камеру телефона на QR-код', demoUrlLabel: 'Адрес сайта', demoCopyUrl: 'Скопировать ссылку', demoUrlCopied: 'Ссылка скопирована',
+      demoAccounts: 'Тестовые аккаунты', demoLogin: 'Логин', demoPassword: 'Пароль', demoCommonPassword: 'Пароль для всех аккаунтов',
+      demoContinue: 'Перейти к демо', demoAccessButton: 'QR-код и тестовые аккаунты', demoClose: 'Закрыть',
+      demoPublicNote: 'Публичные аккаунты только для тестирования. Не вводите личные данные и не используйте этот пароль в других сервисах.', demoQrAlt: 'QR-код для открытия Rostera на телефоне'
+    },
+    hy: {
+      demoAccess: 'Դեմո մուտք', demoAccessSubtitle: 'QR կոդ և թեստային հաշիվներ մասնակիցների համար',
+      demoWelcome: 'Փորձարկեք Rostera-ն', demoWelcomeBody: 'Սկանավորեք QR կոդը՝ կայքը հեռախոսում բացելու համար, ապա մուտք գործեք թեստային հաշիվներից մեկով։',
+      demoQrTitle: 'Բացեք Rostera-ն հեռախոսում', demoScanQr: 'Հեռախոսի տեսախցիկը պահեք QR կոդի վրա', demoUrlLabel: 'Կայքի հասցեն', demoCopyUrl: 'Պատճենել հղումը', demoUrlCopied: 'Հղումը պատճենված է',
+      demoAccounts: 'Թեստային հաշիվներ', demoLogin: 'Մուտքանուն', demoPassword: 'Գաղտնաբառ', demoCommonPassword: 'Բոլոր հաշիվների գաղտնաբառը',
+      demoContinue: 'Անցնել դեմո', demoAccessButton: 'QR կոդ և թեստային հաշիվներ', demoClose: 'Փակել',
+      demoPublicNote: 'Հանրային հաշիվները միայն թեստավորման համար են։ Մի մուտքագրեք անձնական տվյալներ և մի օգտագործեք այս գաղտնաբառը այլ ծառայություններում։', demoQrAlt: 'QR կոդ՝ Rostera-ն հեռախոսում բացելու համար'
+    },
+    en: {
+      demoAccess: 'Demo access', demoAccessSubtitle: 'QR code and test accounts for attendees',
+      demoWelcome: 'Try Rostera', demoWelcomeBody: 'Scan the QR code to open the site on your phone, then sign in with one of the test accounts.',
+      demoQrTitle: 'Open Rostera on your phone', demoScanQr: 'Point your phone camera at the QR code', demoUrlLabel: 'Website address', demoCopyUrl: 'Copy link', demoUrlCopied: 'Link copied',
+      demoAccounts: 'Test accounts', demoLogin: 'Login', demoPassword: 'Password', demoCommonPassword: 'Shared password for all accounts',
+      demoContinue: 'Continue to demo', demoAccessButton: 'QR code and test accounts', demoClose: 'Close',
+      demoPublicNote: 'These public accounts are for testing only. Do not enter personal information or reuse this password on other services.', demoQrAlt: 'QR code to open Rostera on a phone'
+    }
+  };
+  Object.keys(demoCopy).forEach(language => Object.assign(I18N[language], demoCopy[language]));
   Object.keys(copy).forEach(language => Object.assign(I18N[language], copy[language]));
   ['ru','hy','en'].forEach(language => {
     I18N[language].nav.pop();
-    I18N[language].nav.push(copy[language].messages, copy[language].news, I18N[language].assistant);
+    I18N[language].nav.push(copy[language].messages, copy[language].news, I18N[language].assistant, I18N[language].demoAccess);
   });
   navKeys.pop(); navIcons.pop();
-  navKeys.push('messages','news','assistant'); navIcons.push('✉','◉','✳');
+  navKeys.push('messages','news','assistant','demo_access'); navIcons.push('✉','◉','✳','▣');
 
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
   const currentUser = () => accounts[activeAccountId] || accounts.anna;
@@ -159,6 +186,53 @@
     return `${header('news',word('newsSubtitle'))}${localBanner()}<div class="tabs news-filters section">${filterHtml}</div><div class="news-feed">${cards||`<div class="empty">${word('noComments')}</div>`}</div>`;
   }
 
+  const demoUrl = 'https://r3ag3n7.github.io/rosterademo/';
+  const demoPeople = [accounts.anna, accounts.alex, accounts.liza];
+  function demoCredentials() {
+    return `<section class="card demo-credentials"><div class="row"><h2>${word('demoAccounts')}</h2><span class="tag">${word('demoPassword')}: rostera</span></div><div class="demo-account-list">${demoPeople.map(account=>`<div class="demo-account-row"><div class="demo-account-person"><strong>${escapeHtml(account.name)}</strong><small>${escapeHtml(roleLabel(account))}</small></div><div><small>${word('demoLogin')}</small><code>${escapeHtml(account.login)}</code></div><div><small>${word('demoPassword')}</small><code>rostera</code></div></div>`).join('')}</div><p class="notice demo-public-note">${word('demoPublicNote')}</p></section>`;
+  }
+  function demoQrPanel() {
+    return `<section class="card demo-qr-panel"><h2>${word('demoQrTitle')}</h2><img src="assets/rosterademo-qr.svg" alt="${word('demoQrAlt')}" width="224" height="224"><p>${word('demoScanQr')}</p><small>${word('demoUrlLabel')}</small><a class="demo-url" href="${demoUrl}">${demoUrl}</a><button type="button" class="btn outline small" data-copy-demo-url>${word('demoCopyUrl')}</button></section>`;
+  }
+  function demoAccessContent() { return `<div class="demo-access-layout">${demoQrPanel()}${demoCredentials()}</div>`; }
+  function renderDemoAccess() {
+    return `${header('demoAccess',word('demoAccessSubtitle'))}${demoAccessContent()}`;
+  }
+
+  const demoDialog = document.createElement('dialog');
+  demoDialog.id = 'demo-access-dialog';
+  demoDialog.className = 'modal demo-access-modal';
+  demoDialog.innerHTML = '<div class="modal-inner" id="demo-access-dialog-body"></div>';
+  document.body.appendChild(demoDialog);
+
+  function bindCopyUrl() {
+    document.querySelectorAll('[data-copy-demo-url]').forEach(button=>button.onclick=async()=>{
+      try {
+        await navigator.clipboard.writeText(demoUrl);
+        toast(word('demoUrlCopied'));
+      } catch {
+        const input=document.createElement('textarea'); input.value=demoUrl; input.style.position='fixed'; input.style.opacity='0';
+        document.body.appendChild(input); input.select(); document.execCommand('copy'); input.remove(); toast(word('demoUrlCopied'));
+      }
+    });
+  }
+  function closeDemoDialog() {
+    sessionStorage.setItem('rostera-demo-welcome-seen','1');
+    if(demoDialog.open)demoDialog.close();
+  }
+  function showDemoAccessDialog({welcome=false}={}) {
+    const body=document.querySelector('#demo-access-dialog-body');
+    body.innerHTML=`<div class="row demo-dialog-heading"><div><div class="eyebrow">Rostera</div><h2>${welcome?word('demoWelcome'):word('demoAccess')}</h2>${welcome?`<p>${word('demoWelcomeBody')}</p>`:''}</div><button type="button" class="btn outline small" data-close-demo-dialog aria-label="${word('demoClose')}">×</button></div>${demoAccessContent()}<div class="demo-dialog-actions"><button type="button" class="btn" data-close-demo-dialog>${welcome?word('demoContinue'):word('demoClose')}</button></div>`;
+    body.querySelectorAll('[data-close-demo-dialog]').forEach(button=>button.onclick=closeDemoDialog);
+    bindCopyUrl();
+    if(!demoDialog.open)demoDialog.showModal();
+  }
+  const demoAccessButton=document.createElement('button');
+  demoAccessButton.type='button'; demoAccessButton.id='show-demo-access'; demoAccessButton.className='btn outline demo-access-login-button';
+  demoAccessButton.onclick=()=>showDemoAccessDialog();
+  document.querySelector('.auth-footnote')?.before(demoAccessButton);
+  renderers.demo_access = renderDemoAccess;
+
   const originalEnter = enterApp;
   enterApp = function(...args) { originalEnter(...args); updateAvatar(); };
   const originalRenderNav = renderNav;
@@ -185,6 +259,7 @@
       community=readCommunity(); (community.messages[activeConversation]||=([])).push({id:crypto.randomUUID?.()||String(Date.now()),from:activeAccountId,text,at:new Date().toISOString()});
       saveCommunity(); event('message_sent',{conversation_id:activeConversation}); render();
     };
+    bindCopyUrl();
   };
   document.addEventListener('submit',e=>{
     if(e.target?.id!=='profile-form')return;
@@ -194,6 +269,10 @@
     save(); event('profile_updated'); updateAvatar(); toast(word('saved')); render();
   },true);
   window.addEventListener('storage',e=>{if(e.key===communityKey&&['messages','news'].includes(page))render();});
+  document.querySelector('#lang')?.addEventListener('change',()=>setTimeout(()=>{demoAccessButton.textContent=word('demoAccessButton');},0));
+  demoAccessButton.textContent=word('demoAccessButton');
+  demoDialog.addEventListener('cancel',()=>sessionStorage.setItem('rostera-demo-welcome-seen','1'));
+  if(sessionStorage.getItem('rostera-demo-welcome-seen')!=='1')showDemoAccessDialog({welcome:true});
   updateAvatar();
   render();
 })();
